@@ -290,7 +290,7 @@
     <!-- LETTER MODAL (نافذة عرض الرسالة المفتوحة مع صورتها)       -->
     <!-- ======================================================= -->
     <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cozy-950/85 backdrop-blur-md p-4">
-        <div class="cozy-card modal-pop rounded-3xl max-w-md w-full p-6 sm:p-8 relative text-center border-cozy-rose/40">
+        <div class="cozy-card modal-pop rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative text-center border-cozy-rose/40">
             <button onclick="closeLetter()" class="absolute top-4 right-5 text-slate-300 hover:text-white text-2xl leading-none cursor-pointer" aria-label="Close">&times;</button>
 
             <p id="modalLetterBadge" class="text-xs uppercase tracking-widest text-cozy-peach font-semibold mb-4">
@@ -459,9 +459,7 @@
                 badge: "Letter 1",
                 img: "beg1.jpg",
                 emoji: "🥺",
-                /* <!-- اكتب الرسالة الأولى هنا --> */
-                text: `<!-- اكتب الرسالة الأولى هنا -->
-I'm really sorry I know I messed up and I hate that I disappointed you or made you feel anything less than happy I didn’t mean to be difficult or push your buttons You mean the world to me and all I ever want is to make you proud and keep a smile on your face I feel awful knowing I let you down and I'm sitting here wishing I could take it all back and just be better for you right away Please forgive me I promise I’ll listen more closely behave myself and try my hardest to be the sweet loyal good boy you deserve I’ll be patiently waiting right here whenever you’re ready to talk to me again no rush at all I’ll be grateful for every second of it Until then I’m truly sorry. your puppy 🥺🥀❤️‍🩹`
+                text: `I'm really sorry. I know I messed up and I hate that I disappointed you or made you feel anything less than happy. I didn’t mean to be difficult or push your buttons. You mean the world to me and all I ever want is to make you proud and keep a smile on your face. I feel awful knowing I let you down and I'm sitting here wishing I could take it all back and just be better for you right away. Please forgive me. I promise I’ll listen more closely, behave myself and try my hardest to be the sweet, loyal good boy you deserve. I’ll be patiently waiting right here whenever you’re ready to talk to me again, no rush at all. I’ll be grateful for every second of it. Until then, I’m truly sorry. your puppy 🥺🥀❤️‍🩹`
             },
             {
                 badge: "Letter 2",

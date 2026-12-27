@@ -1,191 +1,556 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رسالة لك 💌</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Really Sorry... 🥺</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
-  body {
-    font-family: 'Tajawal', sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #ffdde1, #ee9ca7, #c9a7eb);
-    overflow-x: hidden;
-  }
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        quicksand: ['Quicksand', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cozy: {
+                            950: '#121324',
+                            900: '#1b1d36',
+                            800: '#26294b',
+                            lavender: '#cbb4f7',
+                            rose: '#f4a7b9',
+                            peach: '#f7c5a8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-  .hidden { display: none !important; }
+    <style>
+        /* Soft Cozy Midnight & Pastel Lavender Background */
+        body {
+            background: radial-gradient(circle at top left, #28244d 0%, #17182e 50%, #101121 100%);
+            color: #f8f4ff;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
 
-  /* الظرف */
-  #envelope {
-    text-align: center;
-    cursor: pointer;
-    background: none;
-    border: none;
-    font-family: inherit;
-    z-index: 2;
-  }
-  #envelope .icon {
-    font-size: 110px;
-    display: block;
-    animation: bounce 1.6s infinite ease-in-out;
-  }
-  #envelope .hint {
-    color: #fff;
-    font-size: 22px;
-    font-weight: 700;
-    text-shadow: 0 2px 8px rgba(0,0,0,.2);
-  }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-16px); }
-  }
+        /* Subtle ambient pastel glow blobs */
+        .bg-blob {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(90px);
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-  /* البطاقة */
-  .card {
-    background: rgba(255,255,255,.93);
-    max-width: 520px;
-    width: 100%;
-    padding: 36px 28px;
-    border-radius: 24px;
-    box-shadow: 0 20px 50px rgba(120,40,80,.3);
-    text-align: center;
-    z-index: 2;
-    animation: appear .8s ease;
-  }
-  @keyframes appear {
-    from { opacity: 0; transform: translateY(40px) scale(.95); }
-    to   { opacity: 1; transform: none; }
-  }
-  .card h1 { color: #c2416b; margin-bottom: 18px; font-size: 30px; }
-  #message {
-    color: #553344;
-    font-size: 19px;
-    line-height: 2;
-    white-space: pre-line;
-    min-height: 200px;
-  }
-  .sign { margin-top: 18px; color: #c2416b; font-weight: 700; }
+        /* Glassmorphic Cozy Card */
+        .cozy-card {
+            background: rgba(34, 36, 68, 0.58);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(203, 180, 247, 0.24);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
 
-  /* الأزرار */
-  .buttons {
-    margin-top: 26px;
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .buttons button {
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 700;
-    padding: 12px 26px;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: transform .2s;
-  }
-  .buttons button:hover { transform: scale(1.06); }
-  #yes { background: #e0527e; color: #fff; }
-  #later { background: #f3dfe7; color: #8a4a63; }
+        /* Soft Rose-Peach Gradient Text */
+        .pastel-text {
+            background: linear-gradient(135deg, #f7d6e0 0%, #f4a7b9 45%, #cbb4f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-  #reply { margin-top: 20px; font-size: 20px; color: #c2416b; font-weight: 700; }
+        /* Cozy Primary Button */
+        .cozy-btn {
+            background: linear-gradient(135deg, #f4a7b9 0%, #cbb4f7 100%);
+            color: #151428;
+            box-shadow: 0 8px 24px rgba(244, 167, 185, 0.32);
+            transition: all 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .cozy-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(203, 180, 247, 0.45);
+        }
+        .cozy-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
 
-  /* القلوب */
-  .heart {
-    position: fixed;
-    bottom: -50px;
-    pointer-events: none;
-    z-index: 1;
-    animation: rise linear forwards;
-  }
-  @keyframes rise {
-    to { transform: translateY(-115vh) rotate(40deg); opacity: 0; }
-  }
-</style>
+        /* Stage Fade & Slide Transitions */
+        .stage {
+            display: none;
+            opacity: 0;
+            transform: translateY(16px) scale(0.98);
+            transition: opacity 0.55s ease, transform 0.55s ease;
+        }
+        .stage.active {
+            display: flex;
+        }
+        .stage.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Envelope / Letter Cards */
+        .envelope-card {
+            background: linear-gradient(155deg, rgba(46, 48, 88, 0.82) 0%, rgba(30, 32, 62, 0.92) 100%);
+            border: 1.5px solid rgba(244, 167, 185, 0.32);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .envelope-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            border-color: rgba(244, 167, 185, 0.72);
+            box-shadow: 0 18px 36px rgba(244, 167, 185, 0.22);
+        }
+
+        /* Cute shrinking animation helper */
+        .shrink-btn {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, background-color 0.2s ease;
+        }
+
+        /* Subtle Modal Pop */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
 </head>
-<body>
+<body class="flex items-center justify-center p-4 sm:p-6">
 
-<button id="envelope">
-  <span class="icon">💌</span>
-  <span class="hint">عندك رسالة، اضغط لفتحها</span>
-</button>
+    <!-- Soft ambient background glows -->
+    <div class="bg-blob w-72 h-72 bg-cozy-rose top-[-60px] left-[-60px]"></div>
+    <div class="bg-blob w-80 h-80 bg-cozy-lavender bottom-[-80px] right-[-60px]"></div>
+    <div class="bg-blob w-56 h-56 bg-cozy-peach top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10"></div>
 
-<main class="card hidden" id="card">
-  <h1 id="title"></h1>
-  <p id="message"></p>
-  <p class="sign hidden" id="sign"></p>
+    <!-- Main App Container -->
+    <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center justify-center">
 
-  <div class="buttons hidden" id="buttons">
-    <button id="yes">سامحتك ❤️</button>
-    <button id="later">أحتاج وقت</button>
-  </div>
-  <p id="reply" aria-live="polite"></p>
-</main>
+        <!-- ======================================================= -->
+        <!-- STAGE 1: INTRO (صورة dudu.jpg والرسالة الافتتاحية)       -->
+        <!-- ======================================================= -->
+        <section id="stage1" class="stage active visible flex-col items-center text-center w-full py-6">
+            <div class="cozy-card rounded-3xl p-6 sm:p-10 w-full max-w-lg">
+                <!-- الصورة الأولى: ضع صورة dudu.jpg في نفس المجلد -->
+                <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto mb-6 rounded-2xl overflow-hidden border-2 border-cozy-rose/40 shadow-lg bg-cozy-900 flex items-center justify-center relative">
+                    <img src="dudu.jpg" alt="dudu" class="w-full h-full object-cover"
+                         onerror="showImgFallback(this, '🥺', 'dudu.jpg')">
+                </div>
 
-<script>
-  // ====== عدّل هنا ======
-  const TITLE = "أنا آسف 🥺";
-  const MESSAGE = `أعرف أني أخطأت، وأعرف أن كلامي وتصرفي جرحك.
+                <h1 class="font-quicksand text-2xl sm:text-3xl font-bold pastel-text mb-4">
+                    Hey... I need to tell you something
+                </h1>
 
-ما عندي عذر، وأتحمل مسؤولية اللي صار. زعلك يهمني، ومكانتك عندي أكبر من أي خلاف.
+                <!-- صندوق الرسالة الافتتاحية -->
+                <div class="bg-cozy-950/45 border border-cozy-lavender/20 rounded-2xl p-4 sm:p-5 mb-7">
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed font-light">
+                        <!-- اكتب رسالتك الافتتاحية هنا -->
+                        I know I messed up and I hate knowing that I made you upset. Before you close this, please give me just a tiny minute to talk to you.
+                    </p>
+                </div>
 
-أعتذر لك من كل قلبي، وأوعدك أني أتعلم من خطئي وأكون أفضل.`;
-  const SIGNATURE = "— اسمك هنا";
-  const REPLY_YES = "شكرًا لقلبك الطيب، وجودك نعمة ❤️";
-  const REPLY_LATER = "خذ كل الوقت اللي تحتاجه، وأنا موجود 🤍";
-  // ======================
+                <button onclick="goToStage(2)" class="cozy-btn font-quicksand font-bold text-base px-10 py-3.5 rounded-full cursor-pointer inline-flex items-center gap-2">
+                    <span>Next</span>
+                    <span>➜</span>
+                </button>
+            </div>
+        </section>
 
-  const $ = id => document.getElementById(id);
-  $("title").textContent = TITLE;
-  $("sign").textContent = SIGNATURE;
+        <!-- ======================================================= -->
+        <!-- STAGE 2: THREE INTERACTIVE QUESTIONS (الأسئلة الثلاثة)    -->
+        <!-- ======================================================= -->
+        <section id="stage2" class="stage flex-col items-center text-center w-full py-6">
+            <div class="cozy-card rounded-3xl p-7 sm:p-11 w-full max-w-lg">
+                <!-- Progress Dots -->
+                <div class="flex items-center justify-center gap-2 mb-3">
+                    <span id="qBar1" class="w-9 h-1.5 rounded-full bg-cozy-rose transition-all duration-300"></span>
+                    <span id="qBar2" class="w-9 h-1.5 rounded-full bg-cozy-800 transition-all duration-300"></span>
+                    <span id="qBar3" class="w-9 h-1.5 rounded-full bg-cozy-800 transition-all duration-300"></span>
+                </div>
+                <p id="qLabel" class="text-xs uppercase tracking-widest text-cozy-lavender font-medium mb-6">
+                    Question 1 of 3
+                </p>
 
-  $("envelope").onclick = () => {
-    $("envelope").classList.add("hidden");
-    $("card").classList.remove("hidden");
-    typeMessage();
-  };
+                <!-- Question Heading -->
+                <h2 id="qTitle" class="font-quicksand text-2xl sm:text-3xl font-bold text-white leading-snug mb-8 min-h-[68px] flex items-center justify-center">
+                    Are you still mad with me?
+                </h2>
 
-  function typeMessage() {
-    let i = 0;
-    const timer = setInterval(() => {
-      i++;
-      $("message").textContent = MESSAGE.slice(0, i);
-      if (i >= MESSAGE.length) {
-        clearInterval(timer);
-        $("sign").classList.remove("hidden");
-        $("buttons").classList.remove("hidden");
-      }
-    }, 45);
-  }
+                <!-- Dynamic Answer Buttons -->
+                <div id="qButtons" class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 min-h-[64px]">
+                    <!-- Populated via JavaScript -->
+                </div>
 
-  function addHeart() {
-    const h = document.createElement("span");
-    h.className = "heart";
-    h.textContent = ["❤️", "💖", "🌸", "💕"][Math.floor(Math.random() * 4)];
-    h.style.left = Math.random() * 95 + "vw";
-    h.style.fontSize = 16 + Math.random() * 24 + "px";
-    h.style.animationDuration = 5 + Math.random() * 5 + "s";
-    h.onanimationend = () => h.remove();
-    document.body.appendChild(h);
-  }
-  setInterval(addHeart, 700);
+                <!-- Pleading Message -->
+                <p id="begText" class="font-quicksand text-cozy-peach text-sm sm:text-base font-semibold mt-6 min-h-[24px] opacity-0 transition-opacity duration-300">
+                    Pls think Abt it i beg you
+                </p>
+            </div>
+        </section>
 
-  $("yes").onclick = () => {
-    $("buttons").classList.add("hidden");
-    $("reply").textContent = REPLY_YES;
-    for (let i = 0; i < 50; i++) setTimeout(addHeart, i * 50);
-  };
+        <!-- ======================================================= -->
+        <!-- STAGE 3: SAD IMAGE & MESSAGE (صورة sad.jpg ورسالتها)     -->
+        <!-- ======================================================= -->
+        <section id="stage3" class="stage flex-col items-center text-center w-full py-6">
+            <div class="cozy-card rounded-3xl p-6 sm:p-10 w-full max-w-lg">
+                <!-- صورة الحزن: ضع صورة sad.jpg في نفس المجلد -->
+                <div class="w-52 h-52 sm:w-60 sm:h-60 mx-auto mb-6 rounded-2xl overflow-hidden border-2 border-cozy-lavender/40 shadow-lg bg-cozy-900 flex items-center justify-center relative">
+                    <img src="sad.jpg" alt="sad" class="w-full h-full object-cover"
+                         onerror="showImgFallback(this, '😢', 'sad.jpg')">
+                </div>
 
-  $("later").onclick = () => {
-    $("buttons").classList.add("hidden");
-    $("reply").textContent = REPLY_LATER;
-  };
-</script>
+                <h2 class="font-quicksand text-2xl sm:text-3xl font-bold pastel-text mb-4">
+                    I really don't want to lose your smile
+                </h2>
+
+                <!-- صندوق رسالة الصورة الحزينة -->
+                <div class="bg-cozy-950/45 border border-cozy-rose/20 rounded-2xl p-4 sm:p-5 mb-7">
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed font-light">
+                        <!-- اكتب رسالة الصورة الحزينة هنا -->
+                        Sitting here feeling genuinely sorry. You mean so much to me, and seeing you upset hurts more than you know. I just want to make things right between us.
+                    </p>
+                </div>
+
+                <button onclick="goToStage(4)" class="cozy-btn font-quicksand font-bold text-base px-10 py-3.5 rounded-full cursor-pointer inline-flex items-center gap-2">
+                    <span>One last thing...</span>
+                    <span>💌</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- STAGE 4: THREE LETTERS / ENVELOPES (الثلاث رسائل)        -->
+        <!-- ======================================================= -->
+        <section id="stage4" class="stage flex-col items-center text-center w-full py-6">
+            <div class="cozy-card rounded-3xl p-6 sm:p-10 w-full">
+                <h2 class="font-quicksand text-2xl sm:text-3xl font-bold pastel-text mb-2">
+                    I wrote 3 little letters for you
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm mb-8">
+                    Tap each envelope to open it 💌
+                </p>
+
+                <!-- 3 Clickable Envelope Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full">
+                    <!-- Letter 1 -->
+                    <div onclick="openLetter(0)" class="envelope-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+                        <div class="w-14 h-14 rounded-full bg-cozy-rose/15 border border-cozy-rose/40 flex items-center justify-center text-3xl mb-3">
+                            💌
+                        </div>
+                        <h3 class="font-quicksand font-bold text-lg text-white mb-1">Letter 1</h3>
+                        <p class="text-cozy-lavender text-xs">Tap to read</p>
+                    </div>
+
+                    <!-- Letter 2 -->
+                    <div onclick="openLetter(1)" class="envelope-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+                        <div class="w-14 h-14 rounded-full bg-cozy-lavender/15 border border-cozy-lavender/40 flex items-center justify-center text-3xl mb-3">
+                            ✉️
+                        </div>
+                        <h3 class="font-quicksand font-bold text-lg text-white mb-1">Letter 2</h3>
+                        <p class="text-cozy-lavender text-xs">Tap to read</p>
+                    </div>
+
+                    <!-- Letter 3 -->
+                    <div onclick="openLetter(2)" class="envelope-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+                        <div class="w-14 h-14 rounded-full bg-cozy-peach/15 border border-cozy-peach/40 flex items-center justify-center text-3xl mb-3">
+                            💝
+                        </div>
+                        <h3 class="font-quicksand font-bold text-lg text-white mb-1">Letter 3</h3>
+                        <p class="text-cozy-lavender text-xs">Tap to read</p>
+                    </div>
+                </div>
+
+                <!-- Replay button -->
+                <div class="mt-8">
+                    <button onclick="replayAll()" class="bg-cozy-900/70 hover:bg-cozy-800 text-cozy-lavender border border-cozy-lavender/30 text-xs sm:text-sm font-medium px-6 py-2.5 rounded-full cursor-pointer transition-all">
+                        Start Over ↺
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- LETTER MODAL (نافذة عرض الرسالة المفتوحة مع صورتها)       -->
+    <!-- ======================================================= -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cozy-950/85 backdrop-blur-md p-4">
+        <div class="cozy-card modal-pop rounded-3xl max-w-md w-full p-6 sm:p-8 relative text-center border-cozy-rose/40">
+            <button onclick="closeLetter()" class="absolute top-4 right-5 text-slate-300 hover:text-white text-2xl leading-none cursor-pointer" aria-label="Close">&times;</button>
+
+            <p id="modalLetterBadge" class="text-xs uppercase tracking-widest text-cozy-peach font-semibold mb-4">
+                Letter 1
+            </p>
+
+            <!-- صورة الرسالة المفتوحة -->
+            <div class="w-full max-h-60 rounded-2xl overflow-hidden bg-cozy-900 border border-cozy-lavender/25 mb-5 flex items-center justify-center mx-auto">
+                <img id="modalLetterImg" src="" alt="" class="max-h-60 w-auto object-contain rounded-xl"
+                     onerror="handleModalFallback(this)">
+                <div id="modalLetterFallback" class="hidden flex-col items-center justify-center p-8 text-center">
+                    <span id="modalFallbackEmoji" class="text-5xl mb-2">🥺</span>
+                    <span id="modalFallbackName" class="text-sm font-semibold text-cozy-rose"></span>
+                    <span class="text-[11px] text-slate-400 mt-1">Place this image next to this HTML file</span>
+                </div>
+            </div>
+
+            <!-- نص الرسالة -->
+            <div class="bg-cozy-950/45 border border-cozy-lavender/15 rounded-2xl p-4 mb-6 text-left">
+                <p id="modalLetterText" class="text-slate-200 text-sm sm:text-base leading-relaxed font-light whitespace-pre-line"></p>
+            </div>
+
+            <button onclick="closeLetter()" class="cozy-btn font-quicksand font-bold text-sm px-8 py-2.5 rounded-full cursor-pointer">
+                Close Letter
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. STAGE NAVIGATION (التنقل بين المراحل)
+           ========================================================= */
+        let currentStage = 1;
+
+        function goToStage(nextStage) {
+            const currentEl = document.getElementById(`stage${currentStage}`);
+            const nextEl = document.getElementById(`stage${nextStage}`);
+
+            currentEl.classList.remove('visible');
+            setTimeout(() => {
+                currentEl.classList.remove('active');
+                nextEl.classList.add('active');
+                requestAnimationFrame(() => {
+                    nextEl.classList.add('visible');
+                });
+                currentStage = nextStage;
+
+                if (nextStage === 2) {
+                    qIndex = 0;
+                    renderQuestion();
+                }
+            }, 380);
+        }
+
+        /* =========================================================
+           2. STAGE 2: THREE INTERACTIVE QUESTIONS
+           ========================================================= */
+        const questions = [
+            {
+                text: "Are you still mad with me?",
+                options: [
+                    { label: "Yes", isReject: true },
+                    { label: "Hmm not really", isReject: false },
+                    { label: "Shut up", isReject: false }
+                ]
+            },
+            {
+                text: "Will you forgive me?",
+                options: [
+                    { label: "No", isReject: true },
+                    { label: "I will Think about it", isReject: false },
+                    { label: "Yes", isReject: false }
+                ]
+            },
+            {
+                text: "Do you still wanna be my favorite person?",
+                options: [
+                    { label: "No way", isReject: true },
+                    { label: "Maybe later", isReject: false },
+                    { label: "Of course", isReject: false }
+                ]
+            }
+        ];
+
+        let qIndex = 0;
+        let rejectClicks = 0;
+        const scales = [0.85, 0.70, 0.55];
+
+        function renderQuestion() {
+            rejectClicks = 0;
+            const q = questions[qIndex];
+
+            document.getElementById('qLabel').textContent = `Question ${qIndex + 1} of 3`;
+            document.getElementById('qTitle').textContent = q.text;
+            const begEl = document.getElementById('begText');
+            begEl.style.opacity = '0';
+
+            // Update progress bars
+            for (let i = 1; i <= 3; i++) {
+                const bar = document.getElementById(`qBar${i}`);
+                if (i <= qIndex + 1) {
+                    bar.classList.remove('bg-cozy-800');
+                    bar.classList.add('bg-cozy-rose');
+                } else {
+                    bar.classList.remove('bg-cozy-rose');
+                    bar.classList.add('bg-cozy-800');
+                }
+            }
+
+            // Build answer buttons
+            const container = document.getElementById('qButtons');
+            container.innerHTML = '';
+
+            q.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.textContent = opt.label;
+                btn.className = opt.isReject
+                    ? 'shrink-btn bg-cozy-900/90 hover:bg-cozy-800 text-cozy-rose border border-cozy-rose/40 font-quicksand font-semibold text-sm sm:text-base px-6 py-3 rounded-full cursor-pointer min-w-[125px]'
+                    : 'cozy-btn font-quicksand font-bold text-sm sm:text-base px-6 py-3 rounded-full cursor-pointer min-w-[125px]';
+
+                btn.addEventListener('click', () => {
+                    if (opt.isReject) {
+                        handleRejectClick(btn);
+                    } else {
+                        advanceQuestion();
+                    }
+                });
+
+                container.appendChild(btn);
+            });
+        }
+
+        function handleRejectClick(btn) {
+            rejectClicks++;
+            const begEl = document.getElementById('begText');
+            begEl.textContent = 'Pls think Abt it i beg you';
+            begEl.style.opacity = '1';
+
+            // Progressive shrinking: 0.85 -> 0.7 -> 0.55
+            const scaleVal = scales[Math.min(rejectClicks - 1, scales.length - 1)];
+            btn.style.transform = `scale(${scaleVal})`;
+            btn.style.opacity = String(Math.max(0.55, 1 - rejectClicks * 0.14));
+
+            // On the 3rd click, advance automatically
+            if (rejectClicks >= 3) {
+                setTimeout(() => {
+                    advanceQuestion();
+                }, 420);
+            }
+        }
+
+        function advanceQuestion() {
+            if (qIndex < questions.length - 1) {
+                qIndex++;
+                renderQuestion();
+            } else {
+                goToStage(3);
+            }
+        }
+
+        /* =========================================================
+           3. STAGE 4: THREE LETTERS DATA (بيانات الرسائل الثلاث)
+           ========================================================= */
+        const letters = [
+            {
+                badge: "Letter 1",
+                img: "beg1.jpg",
+                emoji: "🥺",
+                /* <!-- اكتب الرسالة الأولى هنا --> */
+                text: `<!-- اكتب الرسالة الأولى هنا -->
+I'm genuinely sorry for hurting your feelings. I never meant to upset you, and I promise I'll be more thoughtful with you from now on.`
+            },
+            {
+                badge: "Letter 2",
+                img: "2beg.jpg",
+                emoji: "🙏",
+                /* <!-- اكتب الرسالة الثانية هنا --> */
+                text: `<!-- اكتب الرسالة الثانية هنا -->
+Thank you for always being so patient with me. Even when I mess up, you're still the person I want to talk to the most.`
+            },
+            {
+                badge: "Letter 3",
+                img: "3beg.jpg",
+                emoji: "💗",
+                /* <!-- اكتب الرسالة الثالثة هنا --> */
+                text: `<!-- اكتب الرسالة الثالثة هنا -->
+Whenever you're ready to smile again, I'm right here waiting for you. I hope you can forgive me.`
+            }
+        ];
+
+        // Helper to strip HTML comments before displaying letter text
+        function cleanMessageText(str) {
+            return str.replace(/<!--[\s\S]*?-->/g, '').trim();
+        }
+
+        let activeLetterIndex = 0;
+
+        function openLetter(index) {
+            activeLetterIndex = index;
+            const letter = letters[index];
+            const modal = document.getElementById('letterModal');
+            const imgEl = document.getElementById('modalLetterImg');
+            const fallbackEl = document.getElementById('modalLetterFallback');
+
+            document.getElementById('modalLetterBadge').textContent = letter.badge;
+            document.getElementById('modalLetterText').textContent = cleanMessageText(letter.text);
+
+            imgEl.style.display = 'block';
+            fallbackEl.classList.add('hidden');
+            fallbackEl.classList.remove('flex');
+            imgEl.src = letter.img;
+            imgEl.alt = letter.badge;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLetter() {
+            const modal = document.getElementById('letterModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal if clicking outside the card
+        document.getElementById('letterModal').addEventListener('click', (e) => {
+            if (e.target.id === 'letterModal') closeLetter();
+        });
+
+        /* =========================================================
+           4. CUTE IMAGE FALLBACKS (إذا لم تكن الصور مرفوعة بعد)
+           ========================================================= */
+        function showImgFallback(img, emoji, filename) {
+            img.style.display = 'none';
+            const parent = img.parentElement;
+            if (!parent.querySelector('.img-fallback')) {
+                const div = document.createElement('div');
+                div.className = 'img-fallback flex flex-col items-center justify-center p-4 text-center w-full h-full bg-cozy-900 text-cozy-lavender';
+                div.innerHTML = `<span class="text-5xl mb-2">${emoji}</span><span class="text-xs font-semibold text-cozy-rose">${filename}</span><span class="text-[11px] text-slate-400 mt-1">Place next to this file</span>`;
+                parent.appendChild(div);
+            }
+        }
+
+        function handleModalFallback(img) {
+            img.style.display = 'none';
+            const letter = letters[activeLetterIndex];
+            const fallbackEl = document.getElementById('modalLetterFallback');
+            document.getElementById('modalFallbackEmoji').textContent = letter.emoji;
+            document.getElementById('modalFallbackName').textContent = letter.img;
+            fallbackEl.classList.remove('hidden');
+            fallbackEl.classList.add('flex');
+        }
+
+        /* =========================================================
+           5. REPLAY JOURNEY (إعادة البداية)
+           ========================================================= */
+        function replayAll() {
+            qIndex = 0;
+            rejectClicks = 0;
+            goToStage(1);
+        }
+    </script>
 </body>
 </html>
